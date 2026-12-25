@@ -40,7 +40,7 @@ Navigateur
 ### 2) Variables d’environnement
 
 1. Copier le fichier d’exemple :
-   - Duplique `.env.example` en `.env`
+   - Exécute `python scripts/create_dev_env.py` pour générer un `.env` local avec des identifiants aléatoires.
 2. Adapter au besoin (utilise uniquement des identifiants de développement locaux et remplace-les pour tout environnement partagé).
 
 ### 3) Lancer l’application
@@ -117,7 +117,7 @@ docker compose down
 
 1. Installer Docker Desktop.
 2. Copier le dossier du projet.
-3. Créer un `.env` à partir de `.env.example`.
+3. Exécuter `python scripts/create_dev_env.py` (ou configurer les valeurs de `.env.example` manuellement).
 4. Lancer `docker compose up -d --build`.
 
 L’isolation est assurée par Docker (chaque service dans son container) et la communication par un réseau dédié Compose (`plagcode-net`).
@@ -144,3 +144,8 @@ python -m unittest discover -s backend/tests -v
 ```
 
 These lightweight tests cover normalization, tokenization, Jaccard overlap and empty inputs. They do not require Docker or validate the complete Kafka/MinIO/PostgreSQL pipeline.
+
+
+## Secure local setup and integration tests
+
+Generate fresh local credentials with `python scripts/create_dev_env.py` rather than using literal placeholder values from `.env.example`. See [SECURITY.md](SECURITY.md) for migration of an existing `.env`, port restrictions, and the end-to-end integration test. The CI workflow uses disposable test data only.
