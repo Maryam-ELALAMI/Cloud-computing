@@ -2,7 +2,7 @@
 
 PlagCode est une application web multi-conteneurs qui compare des fichiers de code source (au minimum via **tokenisation + Jaccard**) et affiche des rapports de similarité.
 
-Ce dépôt est prêt pour un rendu **Mini Projet 3** : Docker + Docker Compose, réseau dédié, variables d’environnement, persistance des données.
+Ce dépôt constitue la variante orientée déploiement du [projet PlagCode-BigData](https://github.com/Maryam-ELALAMI/PlagCode-BigData), centrée sur l'infrastructure conteneurisée : Docker + Docker Compose, réseau dédié, variables d’environnement, persistance des données.
 
 ## ✅ Architecture (Mini Projet 3)
 
@@ -41,7 +41,7 @@ Navigateur
 
 1. Copier le fichier d’exemple :
    - Duplique `.env.example` en `.env`
-2. Adapter au besoin (au minimum, change le mot de passe MinIO si tu veux).
+2. Adapter au besoin (utilise uniquement des identifiants de développement locaux et remplace-les pour tout environnement partagé).
 
 ### 3) Lancer l’application
 
@@ -133,3 +133,14 @@ L’isolation est assurée par Docker (chaque service dans son container) et la 
   ```bash
   docker compose down -v
   ```
+
+
+## Unit tests / Tests unitaires
+
+From the repository root, run:
+
+```bash
+python -m unittest discover -s backend/tests -v
+```
+
+These lightweight tests cover normalization, tokenization, Jaccard overlap and empty inputs. They do not require Docker or validate the complete Kafka/MinIO/PostgreSQL pipeline.
