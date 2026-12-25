@@ -7,3 +7,8 @@ __pycache__/
 node_modules/
 dist/
 .pytest_cache/
+
+# Runtime uploads and generated data
+backend/uploads/
+*.log
+.DS_Store
